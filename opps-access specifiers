@@ -1,0 +1,87 @@
+'''# Access specifiers for variable
+class parent:
+    def __init__(self ):
+        self.name=" im public"
+        self._age="im proucted"
+        self.__place="im private"
+    
+    def im_in_same_class(self):
+        print("____im from same class____")
+        print("public:",self.name)
+        print("protuct:",self._age)
+        print("private:",self.__place)
+
+class child(parent):
+    def im_from_sub_class(self):
+        print("____im from sub-class____")
+        print("public:",self.name)
+        print("protuct:",self._age)
+        try:
+            print("private:",self._parent__place)
+        except AttributeError:
+            print("privare: cannnot access")
+
+class stanger:
+    def im_from_stanger_class(self,arg):
+        print("____im from stanger-class____")
+        print("public:",arg.name)
+        print("protuct:",arg._age)
+        try:
+            print("private:",arg.__place)
+        except AttributeError:
+            print("privare: cannnot access")
+    
+
+
+
+p=parent()
+p.im_in_same_class()
+p1=child()
+p1.im_from_sub_class()
+p2=stanger()
+p2.im_from_stanger_class(p)
+'''
+#access specifiers for method
+class parent:
+    def public(self):
+        print("im public")
+
+    def _protucted(self):
+        print("im protucted")
+
+    def __private(self):
+        print("im private")
+    
+    def im_from_sameclass(self):
+        self.public()
+        self._protucted()
+        self.__private()
+
+class child(parent):
+    def im_from_sublass(self):
+        self.public()
+        self._protucted()
+        try:
+           self.__private()
+        except:
+            print("private:cannot access")
+
+class stanger:
+    def im_from_stangerclass(self,arg):
+        arg.public()
+        arg._protucted()
+        try:
+           arg._parent__private()
+        except:
+            print("private:cannot access")
+
+
+
+
+
+p=parent()
+p.im_from_sameclass()
+p1=child()
+p1.im_from_sublass()
+p2=stanger()
+p2.im_from_stangerclass(p)
